@@ -351,9 +351,9 @@
           <!-- Local / Custom Image Background -->
           <img
             id="showcase-image"
-            src="waguri-kaoruko.jpg"
+            src="assets/waguri-kaoruko.jpg"
             onload="if (document.getElementById('showcase-video')?.classList.contains('hidden')) { this.classList.remove('hidden'); document.getElementById('showcase-fallback-svg')?.classList.add('hidden'); }"
-            onerror="this.classList.add('hidden');"
+            onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='waguri-kaoruko.jpg';}else{this.classList.add('hidden');}"
             alt="Hero Background"
             class="hidden w-full h-full object-cover transition-transform duration-300"
           />
@@ -370,8 +370,8 @@
             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-purple-500 via-zinc-300 to-purple-400 shadow-[0_0_28px_rgba(168,85,247,0.35)]">
               <img
                 id="hero-avatar-img"
-                src="pp.jpeg"
-                onerror="this.onerror=null;this.src='https://placehold.co/320x320/111111/ffffff?text=MR';"
+                src="assets/pp.jpeg"
+                onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='pp.jpeg';}else{this.onerror=null;this.src='https://placehold.co/320x320/111111/ffffff?text=MR';}"
                 alt="Muhammad Rizky"
                 class="w-full h-full rounded-full object-cover bg-[#0e0e12]"
               />
@@ -425,7 +425,7 @@
                   <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider uppercase text-emerald-400 truncate">
                     <span id="spotify-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                     <span id="spotify-status-label" class="truncate">Spotify • Paused</span>
-                    <span id="spotify-track-counter" class="text-zinc-400 shrink-0">(1/3)</span>
+                    <span id="spotify-track-counter" class="text-zinc-400 shrink-0">(1/4)</span>
                   </span>
                   <!-- Equalizer Bars (Static When Paused, Animated When Playing) -->
                   <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
@@ -436,10 +436,10 @@
                   </div>
                 </div>
                 <p id="hero-spotify-title" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5 group-hover:text-emerald-300 transition-colors">
-                  Daily Rotation — Track 1
+                  Fatin
                 </p>
                 <p id="hero-spotify-artist" class="text-[11px] sm:text-xs text-[#a1a1aa] truncate">
-                  rforrizkxyy
+                  Fatin
                 </p>
                 <!-- Progress Bar -->
                 <div class="mt-2 h-1 w-full rounded-full bg-white/10 overflow-hidden">
@@ -717,7 +717,8 @@
     /**
      * =========================================================================
      * PUSAT KONFIGURASI PORTOFOLIO (SITE_CONFIG)
-     * Ubah foto profil, gambar proyek, video/foto background, & lagu di sini.
+     * Seluruh file media sekarang diarahkan ke folder "assets/"
+     * (dengan cadangan otomatis ke folder utama jika file masih di luar).
      * =========================================================================
      */
     const SITE_CONFIG = {
@@ -726,57 +727,59 @@
       role: "Data Science",
       institution: "Universitas Negeri Surabaya",
       degree: "Program Studi S1 Sains Data",
-      avatarUrl: "pp.jpeg", // <-- GANTI FOTO PROFIL DI SINI
+      avatarUrl: "assets/pp.jpeg", // <-- Mencari di folder assets/ terlebih dahulu, lalu otomatis cek folder utama
 
-      // PENGATURAN BACKGROUND KARTU UTAMA (Pastikan file video ada di 1 folder dengan file HTML ini):
-      showcaseVideoUrl: "waguri-kaoruko.3840x2160.mp4",
+      // PENGATURAN BACKGROUND KARTU UTAMA (Mendukung folder assets/ maupun folder utama):
+      showcaseVideoUrl: "assets/waguri-kaoruko.3840x2160.mp4",
       showcaseVideoCandidates: [
+        "assets/waguri-kaoruko.3840x2160.mp4",
         "waguri-kaoruko.3840x2160.mp4",
+        "assets/waguri-kaoruko.3840x2160.webm",
         "waguri-kaoruko.3840x2160.webm",
+        "assets/waguri-kaoruko.3840x2160.mov",
         "waguri-kaoruko.3840x2160.mov"
       ],
-      showcaseImageUrl: "waguri-kaoruko.jpg", // <-- Opsional: gambar cadangan (.jpg/.png) jika video tidak ditemukan
+      showcaseImageUrl: "assets/waguri-kaoruko.jpg", // <-- Opsional: gambar cadangan (.jpg/.png) jika video tidak ditemukan
       showcaseRotationDeg: 0, // <-- Ubah ke 90 atau 270 jika orientasi video miring
 
       spotifyPlaylistUrl: "https://open.spotify.com/playlist/0G3Z4ozUL96lq50vzguaf0?si=10c75aeeaf054053",
-      // PENGATURAN DAFTAR LAGU LOKAL DI FOLDER (Tambahkan lagu sebanyak yang kamu mau di dalam array ini):
-      // Letakkan semua file .mp3/.wav/.ogg di 1 folder yang sama dengan file HTML ini.
+      // PENGATURAN DAFTAR LAGU LOKAL DI FOLDER assets/:
       spotifyTracks: [
+        {
+          title: "Kamulah Kamuku",
+          artist: "Fatin",
+          src: "assets/Fatin.mp3"
+        },
+        {
+          title: "Mantan Terindah",
+          artist: "Kahitna",
+          src: "assets/Kahitna.mp3"
+        },
         {
           title: "Takkan Terganti",
           artist: "Marcell",
-          src: "Marcell.mp3" // <-- GANTI DENGAN NAMA FILE LAGU KE-1 DI FOLDERMU
-        },
-        {
-          title: "Kaulah Kamuku (feat. Monita Tahalea)",
-          artist: "Fatin, Mikha Angelo",
-          src: "Fatin.mp3" // <-- GANTI DENGAN NAMA FILE LAGU KE-2 DI FOLDERMU
+          src: "assets/Marcell.mp3"
         },
         {
           title: "Masa ini, Nanti, dan Masa Indah Lainnya",
           artist: "Nuca",
-          src: "Nuca.mp3" // <-- GANTI DENGAN NAMA FILE LAGU KE-3 DI FOLDERMU (copy blok {...} ini untuk menambah lagu lagi)
-        },
-        {
-          title: "Mantan Terindah",
-          artist:"Kahitna",
-          src: "kahitna.mp3"
+          src: "assets/Nuca.mp3"
         }
       ],
 
       // DAFTAR LAGU SEDERHANA DI BAGIAN PLAYLISTS (HANYA TAMPILAN TEKS, TIDAK BISA DIPUTAR):
       playlistTracks: [
-        { title: "Midnight Coding Session", artist: "Lo-Fi & Chill Beats", duration: "3:18" },
-        { title: "Deep Focus Algorithm", artist: "Ambient Synth", duration: "4:05" },
-        { title: "Late Night Surabaya", artist: "Indie / R&B", duration: "3:42" },
-        { title: "Neural Network Flow", artist: "Electronic Instrumental", duration: "2:56" }
+        { title: "Fatin", artist: "Fatin", duration: "4:12" },
+        { title: "Kahitna", artist: "Kahitna", duration: "3:58" },
+        { title: "Marcell", artist: "Marcell", duration: "4:05" },
+        { title: "Nuca", artist: "Nuca", duration: "4:20" }
       ],
 
       socials: [
         {
           label: "GitHub",
-          handle: "@rforrizkxyyy",
-          url: "https://github.com/rforrizkxyyy",
+          handle: "@rforrizkxyy",
+          url: "https://github.com/rforrizkxyy",
           icon: `<svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`
         },
         {
@@ -788,7 +791,7 @@
         {
           label: "TikTok",
           handle: "@rforrizkxyy",
-          url: "https://tiktok.com/@rizkyexemel",
+          url: "https://tiktok.com/@rforrizkxyy",
           icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0115.54 3h-3.09v12.4a2.592 2.592 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#25F4EE" transform="translate(-0.7, -0.5)"/><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0115.54 3h-3.09v12.4a2.592 2.592 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FE2C55" transform="translate(0.7, 0.5)"/><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0115.54 3h-3.09v12.4a2.592 2.592 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FFFFFF"/></svg>`
         }
       ],
@@ -904,6 +907,7 @@
 
       const avatarImg = document.getElementById("hero-avatar-img");
       if (avatarImg && SITE_CONFIG.avatarUrl) {
+        delete avatarImg.dataset.triedRoot;
         avatarImg.src = SITE_CONFIG.avatarUrl;
       }
 
@@ -1110,11 +1114,12 @@
       const tracks =
         Array.isArray(SITE_CONFIG.spotifyTracks) && SITE_CONFIG.spotifyTracks.length > 0
           ? SITE_CONFIG.spotifyTracks
-          : [{ title: "Daily Rotation", artist: "rforrizkxyy", src: "lagu.mp3" }];
+          : [{ title: "Fatin", artist: "Fatin", src: "assets/Fatin.mp3" }];
 
       let currentTrackIndex = 0;
       let isPlaying = false;
       let audioAvailable = false;
+      let triedAlternatePath = false;
 
       const applyStateUI = (playing) => {
         isPlaying = playing;
@@ -1138,24 +1143,21 @@
           return;
         }
 
-        audio
-          .play()
-          .then(() => {
-            applyStateUI(true);
-          })
-          .catch(() => {
-            applyStateUI(true);
-            showToast(
-              `File "${currentTrack.src}" belum ditemukan di folder, animasi mode aktif.`,
-              "info"
-            );
-          });
+        applyStateUI(true);
+        audio.play().catch(() => {
+          if (!triedAlternatePath) return;
+          showToast(
+            `File "${currentTrack.src}" belum ditemukan di folder, animasi mode aktif.`,
+            "info"
+          );
+        });
       };
 
       const loadTrack = (index, autoPlay = false) => {
         currentTrackIndex = ((index % tracks.length) + tracks.length) % tracks.length;
         const track = tracks[currentTrackIndex];
         audioAvailable = false;
+        triedAlternatePath = false;
         card.classList.remove("has-real-audio");
 
         if (titleEl) titleEl.textContent = track.title || `Track ${currentTrackIndex + 1}`;
@@ -1181,6 +1183,20 @@
       });
 
       audio.addEventListener("error", () => {
+        const currentTrack = tracks[currentTrackIndex];
+        if (!triedAlternatePath && currentTrack && currentTrack.src) {
+          triedAlternatePath = true;
+          const altSrc = currentTrack.src.startsWith("assets/")
+            ? currentTrack.src.replace(/^assets\//, "")
+            : `assets/${currentTrack.src}`;
+          audio.src = altSrc;
+          audio.load();
+          if (isPlaying) {
+            audio.play().catch(() => {});
+          }
+          return;
+        }
+
         audioAvailable = false;
         card.classList.remove("has-real-audio");
       });
@@ -1234,7 +1250,7 @@
 
     /**
      * =========================================================================
-     * 4. PROJECT DETAILS MODAL
+     * 5. PROJECT DETAILS MODAL
      * =========================================================================
      */
     function openProjectModal(index) {
@@ -1307,6 +1323,7 @@
       if (imgEl) imgEl.style.transform = transformValue;
 
       if (imgEl && SITE_CONFIG.showcaseImageUrl) {
+        delete imgEl.dataset.triedRoot;
         imgEl.src = SITE_CONFIG.showcaseImageUrl;
       }
 
